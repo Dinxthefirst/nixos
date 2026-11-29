@@ -39,7 +39,7 @@ in {
     services.hypridle.enable = true;
 
     environment.systemPackages = with pkgs; [
-      kdePackages.dolphin
+      yazi
       hyprlauncher
       hyprshot
       hyprpaper
