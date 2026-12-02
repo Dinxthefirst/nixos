@@ -68,7 +68,7 @@ in {
               "editor.tabSize" = 2;
             };
             "editor.formatOnSave" = true;
-            "editor.fontFamily" = "'Fira Code'";
+            "editor.fontFamily" = "'FiraCode Nerd Font', 'Symbols Nerd Font', 'Fira Code', monospace";
             "editor.fontLigatures" = true;
             "editor.minimap.enabled" = false;
             "editor.detectIndentation" = false;
