@@ -31,14 +31,13 @@ in {
           userSettings = {
             "[html]" = {
               "editor.tabSize" = 2;
-              "editor.defaultFormatter" = "ocaml-ocamlformat";
             };
             "[nix]" = {
               "editor.tabSize" = 2;
             };
             "[ocaml]" = {
               "editor.tabSize" = 2;
-              "editor.defaultFormatter" = "ocaml-ocamlformat";
+              "editor.defaultFormatter" = "ocamllabs.ocaml-platform";
             };
             "[json]" = {
               "editor.tabSize" = 2;
