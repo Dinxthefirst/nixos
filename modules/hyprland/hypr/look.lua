@@ -21,7 +21,7 @@ hl.config({
     },
 
     decoration = {
-        rounding       = 1,
+        rounding       = 10,
         rounding_power = 4,
 
         -- Change transparency of focused and unfocused windows
