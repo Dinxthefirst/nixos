@@ -40,7 +40,7 @@ in {
 
           "hyprland/workspaces" = {
             format = "{name}: {icon}";
-            on-click = "activate";
+            "on-click" = "activate";
             format-icons = {
               active = "";
               default = "";
@@ -64,27 +64,27 @@ in {
           clock = {
             timezone = "Europe/Copenhagen";
             interval = 1;
-            format = "{:%H:%M:%S  -  %A  -  %Y-%m-%d}";
-            tooltip-format = "<tt><small>{calendar}</small></tt>";
+            format = "{:%H:%M  -  %A  -  %Y-%m-%d}";
+            "tooltip-format" = "<tt><small>{calendar}</small></tt>";
             calendar = {
               mode = "year";
-              mode-mon-col = 3;
-              # weeks-pos = "left";
-              on-scroll = 1;
-              on-click-right = "mode";
+              "mode-mon-col" = 3;
+              "weeks-pos" = "left";
+              "on-scroll" = 1;
+              "on-click-right" = "mode";
               format = {
                 months = "<span color='#ffead3'><b>{}</b></span>";
                 days = "<span color='#ecc6d9'><b>{}</b></span>";
-                # weeks = "<span color='#99ffdd'><b>{}</b></span>";
+                weeks = "<span color='#99ffdd'><b>{}</b></span>";
                 weekdays = "<span color='#ffcc66'><b>{}</b></span>";
                 today = "<span color='#ff6699'><b><u>{}</u></b></span>";
               };
               actions = {
-                on-click-right = "mode";
-                on-click-forward = "tz_up";
-                on-click-backward = "tz_down";
-                on-scroll-up = "shift_up";
-                on-scroll-down = "shift_down";
+                "on-click-right" = "mode";
+                "on-click-forward" = "tz_up";
+                "on-click-backward" = "tz_down";
+                "on-scroll-up" = "shift_up";
+                "on-scroll-down" = "shift_down";
               };
             };
           };
