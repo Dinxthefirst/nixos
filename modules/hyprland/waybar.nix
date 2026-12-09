@@ -64,7 +64,7 @@ in {
           clock = {
             timezone = "Europe/Copenhagen";
             interval = 1;
-            format = "{:%H:%M  -  %A  -  %Y-%m-%d}";
+            format = "{:%H:%M:%s  -  %A  -  %Y-%m-%d}";
             "tooltip-format" = "<tt><small>{calendar}</small></tt>";
             calendar = {
               mode = "year";
