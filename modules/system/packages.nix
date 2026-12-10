@@ -7,5 +7,7 @@
     alejandra
     pavucontrol
     ncdu
+    zip
+    unzip
   ];
 }
