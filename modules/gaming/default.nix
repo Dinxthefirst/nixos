@@ -13,7 +13,7 @@ in {
 
   config = mkIf cfg.enable {
     environment.systemPackages = with pkgs; [
-      wine64
+      wineWow64Packages.stable
       winetricks
       glibc
       libadwaita
