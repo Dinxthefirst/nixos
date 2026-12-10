@@ -23,6 +23,7 @@ in {
       vulkan-loader
       vulkan-tools
       dxvk
+      umu-launcher
     ];
   };
 }
