@@ -38,6 +38,8 @@ in {
           ls = "ls --color=auto -v";
           ll = "ls -la --color=auto";
           la = "ls -a --color=auto";
+          light = "gsettings set org.gnome.desktop.interface color-scheme prefer-light";
+          dark = "gsettings set org.gnome.desktop.interface color-scheme prefer-dark";
 
           gs = "git status --short";
           gd = "git diff --output-indicator-new=' ' --output-indicator-old=' '";
@@ -51,12 +53,10 @@ in {
           gi = "git init";
           gcl = "git clone";
           gco = "git checkout";
-          light = "gsettings set org.gnome.desktop.interface color-scheme prefer-light";
-          dark = "gsettings set org.gnome.desktop.interface color-scheme prefer-dark";
         };
 
         initContent = ''
-          fastfetch -c ~/.config/fastfetch/config.json -l nixos_small
+          // fastfetch -c ~/.config/fastfetch/config.json -l nixos_small
 
           autoload -U colors && colors
 
