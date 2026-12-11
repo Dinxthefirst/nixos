@@ -66,27 +66,28 @@ in {
       };
     };
 
-    # # daily snapshot. same disk, so copy it off the machine as well
-    # systemd.services.family-tree-backup = {
-    #   description = "Back up family tree data";
-    #   serviceConfig = {
-    #     Type = "oneshot";
-    #     User = "family-tree";
-    #     Group = "family-tree";
-    #     StateDirectory = "family-tree";
-    #   };
-    #   script = ''
-    #     set -euo pipefail
-    #     dest=${dir}/backups
-    #     out="$dest/$(date +%F_%H%M)"
-    #     mkdir -p "$out"
-    #     ${pkgs.sqlite}/bin/sqlite3 ${dir}/family.db ".backup '$out/family.db'"
-    #     if [ -d ${dir}/photos ]; then
-    #       ${pkgs.rsync}/bin/rsync -a ${dir}/photos/ "$dest/photos/"
-    #     fi
-    #     ls -1d "$dest"/20*/ | head -n -30 | xargs -r rm -rf
-    #   '';
-    # };
+    # daily snapshot. same disk, so copy it off the machine as well
+    systemd.services.family-tree-backup = {
+      description = "Back up family tree data";
+      serviceConfig = {
+        Type = "oneshot";
+        User = "family-tree";
+        Group = "family-tree";
+        StateDirectory = "family-tree";
+        ExecStartPost = "${pkgs.curl}/bin/curl -fsS -m 10 --retry 3 https://hc-ping.com/c5bb909f-b55e-4964-aaf0-94e13902bddd";
+      };
+      script = ''
+        set -euo pipefail
+        dest=${dir}/backups
+        out="$dest/$(date +%F_%H%M)"
+        mkdir -p "$out"
+        ${pkgs.sqlite}/bin/sqlite3 ${dir}/family.db ".backup '$out/family.db'"
+        if [ -d ${dir}/photos ]; then
+          ${pkgs.rsync}/bin/rsync -a ${dir}/photos/ "$dest/photos/"
+        fi
+        ls -1d "$dest"/20*/ | head -n -30 | xargs -r rm -rf
+      '';
+    };
 
     # systemd.timers.family-tree-backup = {
     #   wantedBy = ["timers.target"];
