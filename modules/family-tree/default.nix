@@ -89,13 +89,13 @@ in {
       '';
     };
 
-    # systemd.timers.family-tree-backup = {
-    #   wantedBy = ["timers.target"];
-    #   timerConfig = {
-    #     OnCalendar = "03:00";
-    #     Persistent = true; # runs at next boot if the machine was off
-    #   };
-    # };
+    systemd.timers.family-tree-backup = {
+      wantedBy = ["timers.target"];
+      timerConfig = {
+        OnCalendar = "03:00";
+        Persistent = true; # runs at next boot if the machine was off
+      };
+    };
 
     users.users.family-tree = {
       isSystemUser = true;
