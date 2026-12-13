@@ -39,12 +39,12 @@ in {
           ];
 
           "hyprland/workspaces" = {
-            format = "{name}: {icon}";
+            format = " {name} ";
             "on-click" = "activate";
-            format-icons = {
-              active = "";
-              default = "";
-            };
+            # format-icons = {
+            #   active = "";
+            #   default = "";
+            # };
           };
 
           bluetooth = {
