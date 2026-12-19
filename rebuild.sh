@@ -11,11 +11,12 @@ usage() {
 Usage: $(basename "$0") <target> [-h] [-u] [-v] [-b] [--no-push]
 
 Options:
-  -h, --help      Show this help
-  -u, --update    Update flake inputs 
-  -v, --verbose   Show build logs 
-  -b, --boot      Apply rebuild after boot 
-      --no-push   Commit but do not push
+  -h, --help            Show this help
+  -u, --update          Update flake inputs 
+  -v, --verbose         Show build logs 
+  -b, --boot            Apply rebuild after boot 
+  -t, --target-host     HOST  Deploy to remote host over SSH (e.g. user@example)
+      --no-push         Commit but do not push
 EOF
 }
 
@@ -27,6 +28,7 @@ UPDATE_FLAKES=false
 VERBOSE=false
 PUSH=true
 BOOT=false
+TARGET_HOST=""
 
 while [[ $# -gt 0 ]]; do
     case "$1" in
@@ -34,6 +36,9 @@ while [[ $# -gt 0 ]]; do
         -u|--update)   UPDATE_FLAKES=true ;;
         -v|--verbose)  VERBOSE=true ;;
         -b|--boot)     BOOT=true ;;
+        -t|--target-host)
+            [[ $# -ge 2 ]] || die "--target-host needs a value"
+            TARGET_HOST="$2"; shift ;;
         --no-push)     PUSH=false ;;
         -*) die "unknown option: $1" ;;
         *)  die "unexpected argument: $1" ;;
@@ -60,7 +65,11 @@ if [[ "$UPDATE_FLAKES" == true ]]; then
     nix flake update --accept-flake-config
 fi
 
-REBUILD_CMD=(sudo nixos-rebuild $( $BOOT && echo boot || echo switch ))
+if [[ -n "$TARGET_HOST" ]]; then
+    REBUILD_CMD=(nixos-rebuild $( $BOOT && echo boot || echo switch ) --target-host "$TARGET_HOST" --sudo --install-bootloader)
+else
+    REBUILD_CMD=(sudo nixos-rebuild $( $BOOT && echo boot || echo switch ))
+fi
 REBUILD_CMD+=(--option allowed-uris "https:// http://")
 REBUILD_CMD+=(--flake "${CONFIG_DIR}#${TARGET}" --accept-flake-config)
 
@@ -88,8 +97,12 @@ fi
 git add -A
 
 if ! git diff --cached --quiet; then
-    gen=$(nixos-rebuild list-generations | awk 'NR>1 && /True/{print $1}')
-    git commit -m "nixos: ${TARGET} generation ${gen}"
+        if [[ -n "$TARGET_HOST" ]]; then
+        git commit -m "nixos: ${TARGET} deployed to ${TARGET_HOST}"
+    else
+        gen=$(nixos-rebuild list-generations | awk 'NR>1 && /True/{print $1}')
+        git commit -m "nixos: ${TARGET} generation ${gen}"
+    fi
 
     if [[ "$PUSH" == true ]]; then
         git push

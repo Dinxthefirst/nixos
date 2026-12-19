@@ -8,6 +8,7 @@
       brightnessctl
     ];
     modules = {
+      desktop.enable = true;
       zen.enable = true;
       latex.enable = false;
       hyprland.enable = true;

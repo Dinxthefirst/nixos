@@ -14,7 +14,6 @@
 
   imports = [
     ./gc.nix
-    ./fonts.nix
     ./packages.nix
   ];
 
@@ -34,31 +33,5 @@
     LC_TIME = "da_DK.UTF-8";
   };
 
-  services = {
-    libinput = {
-      enable = true;
-      touchpad.middleEmulation = false;
-    };
-    xserver = {
-      synaptics.enable = false;
-      xkb = {
-        layout = "dk";
-        variant = "nodeadkeys";
-      };
-    };
-  };
-
   console.keyMap = "dk-latin1";
-
-  hardware.graphics = {
-    enable = true;
-    enable32Bit = true;
-  };
-
-  xdg.portal = {
-    enable = true;
-    extraPortals = [pkgs.xdg-desktop-portal-gtk];
-  };
-
-  programs.mepo.locationBackends.geoclue = false;
 }

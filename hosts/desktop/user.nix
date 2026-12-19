@@ -5,6 +5,7 @@
 }: {
   config = {
     modules = {
+      desktop.enable = true;
       zen.enable = true;
       flatpak.enable = false;
       gnome.enable = false;

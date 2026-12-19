@@ -12,10 +12,11 @@
     stateVersion = "26.05";
     pkgs = nixpkgs.legacyPackages.${system};
 
-    mkConfig = hostname:
+    mkConfig = hostname: hostSystem:
       nixpkgs.lib.nixosSystem {
         specialArgs = {
-          inherit inputs hostname user system;
+          inherit inputs hostname user;
+          system = hostSystem;
         };
         modules = [
           (inputs.import-tree ./modules)
@@ -47,8 +48,9 @@
       };
   in {
     nixosConfigurations = {
-      laptop = mkConfig "laptop";
-      desktop = mkConfig "desktop";
+      laptop = mkConfig "laptop" "x86_64-linux";
+      desktop = mkConfig "desktop" "x86_64-linux";
+      pi = mkConfig "pi" "aarch64-linux";
     };
   };
 
