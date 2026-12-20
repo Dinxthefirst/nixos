@@ -18,10 +18,10 @@ in {
       };
       lists = [
         {
-          url = "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/wildcard/pro-onlydomains.txt";
+          url = "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/wildcard/pro.plus-onlydomains.txt";
+          description = "hagezi pro++";
           type = "block";
           enabled = true;
-          description = "hagezi blocklist";
         }
       ];
     };
