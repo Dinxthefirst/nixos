@@ -23,6 +23,11 @@ in {
       virtualHosts."oliver-toft.dk".extraConfig = ''
         encode zstd gzip
         header Strict-Transport-Security "max-age=31536000"
+
+        respond /robots.txt "User-agent: *\nDisallow: /\n" 200
+        @bots header_regexp User-Agent (?i)(ClaudeBot|Claude-Web|anthropic-ai|GPTBot|ChatGPT-User|OAI-SearchBot|CCBot|Google-Extended|PerplexityBot|Bytespider|Amazonbot|Applebot-Extended|meta-externalagent|FacebookBot|cohere-ai|Diffbot|ImagesiftBot|Omgilibot)
+        respond @bots "Forbidden" 403
+
         reverse_proxy 127.0.0.1:3000
       '';
     };
