@@ -6,7 +6,6 @@
   imports = [(modulesPath + "/installer/sd-card/sd-image-aarch64.nix")];
 
   nixpkgs.hostPlatform = "aarch64-linux";
-  networking.hostName = lib.mkForce "pi";
 
   boot.supportedFilesystems.zfs = lib.mkForce false;
 

@@ -1,5 +1,6 @@
 {...}: {
   config = {
+    networking.hostName = "pi";
     environment.enableAllTerminfo = true;
     modules = {
       git.enable = true;

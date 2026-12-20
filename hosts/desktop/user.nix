@@ -4,6 +4,7 @@
   ...
 }: {
   config = {
+    networking.hostName = "desktop";
     modules = {
       desktop.enable = true;
       zen.enable = true;
@@ -37,7 +38,7 @@
       bluetooth.enable = true;
       network.enable = true;
       zoxide.enable = true;
-      family-tree.enable = true;
+      family-tree.enable = false;
       darkman.enable = true;
     };
   };

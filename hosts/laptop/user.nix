@@ -4,6 +4,7 @@
   ...
 }: {
   config = {
+    networking.hostName = "laptop";
     environment.systemPackages = with pkgs; [
       brightnessctl
     ];

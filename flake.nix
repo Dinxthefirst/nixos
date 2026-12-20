@@ -25,7 +25,6 @@
           home-manager.nixosModules.home-manager
           {
             system.stateVersion = stateVersion;
-            networking.hostName = "nixos";
 
             home-manager = {
               useGlobalPkgs = true;
