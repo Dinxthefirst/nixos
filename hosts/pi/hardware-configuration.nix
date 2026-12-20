@@ -19,10 +19,14 @@
   hardware.enableRedistributableFirmware = true; # WiFi firmware
   nix.settings.experimental-features = ["nix-command" "flakes"];
 
-  networking.wireless = {
-    enable = true;
-    secretsFile = "/etc/wpa-secrets";
-    networks."#Telia-CE535E".pskRaw = "ext:psk_home";
+  networking = {
+    nameservers = ["1.1.1.1" "9.9.9.9"];
+    dhcpcd.extraConfig = "nohook resolv.conf";
+    wireless = {
+      enable = true;
+      secretsFile = "/etc/wpa-secrets";
+      networks."#Telia-CE535E".pskRaw = "ext:psk_home";
+    };
   };
 
   services = {
