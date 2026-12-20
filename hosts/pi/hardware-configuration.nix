@@ -10,7 +10,10 @@
   boot.supportedFilesystems.zfs = lib.mkForce false;
 
   sdImage.compressImage = false;
-  zramSwap.enable = true; # 512MB RAM
+  zramSwap = {
+    enable = true; # 512MB RAM
+    memoryPercent = 100; # use more of RAM as compressed swap
+  };
   hardware.enableRedistributableFirmware = true; # WiFi firmware
   nix.settings.experimental-features = ["nix-command" "flakes"];
 
@@ -20,22 +23,27 @@
     networks."#Telia-CE535E".pskRaw = "ext:psk_home";
   };
 
-  services.avahi = {
-    enable = true;
-    nssmdns4 = true;
-    settings = {
-      publish = {
-        "disable-publishing" = false;
-        publish-addresses = true;
+  services = {
+    avahi = {
+      enable = true;
+      nssmdns4 = true;
+      settings = {
+        publish = {
+          "disable-publishing" = false;
+          publish-addresses = true;
+        };
       };
     };
-  };
-
-  services.openssh = {
-    enable = true;
-    settings = {
-      PasswordAuthentication = false;
-      PermitRootLogin = "no";
+    openssh = {
+      enable = true;
+      settings = {
+        PasswordAuthentication = false;
+        PermitRootLogin = "no";
+      };
+    };
+    journald.settings.Journal = {
+      SystemMaxUse = "50M";
+      RuntimeMaxUse = "20M";
     };
   };
 
@@ -47,4 +55,12 @@
     ];
   };
   security.sudo.wheelNeedsPassword = false;
+
+  # headless, trim fluff
+  systemd.coredump.enable = false;
+  documentation = {
+    doc.enable = false;
+    info.enable = false;
+    nixos.enable = false;
+  };
 }
