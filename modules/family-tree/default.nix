@@ -77,7 +77,6 @@ in {
         StateDirectory = "family-tree";
         ExecStartPost = "${pkgs.curl}/bin/curl -fsS -m 10 --retry 3 https://hc-ping.com/c5bb909f-b55e-4964-aaf0-94e13902bddd";
       };
-      wantedBy = ["multi-user.target"];
       script = ''
         set -euo pipefail
         dest=${dir}/backups
