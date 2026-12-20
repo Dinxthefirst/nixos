@@ -9,6 +9,8 @@
 
   boot.supportedFilesystems.zfs = lib.mkForce false;
 
+  fileSystems."/".options = ["noatime"];
+
   sdImage.compressImage = false;
   zramSwap = {
     enable = true; # 512MB RAM
