@@ -18,7 +18,7 @@ in {
       };
       lists = [
         {
-          url = "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/pro.txt";
+          url = "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/wildcard/pro-onlydomains.txt";
           type = "block";
           enabled = true;
           description = "hagezi blocklist";
