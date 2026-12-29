@@ -76,7 +76,6 @@
     };
     nix-flatpak.url = "github:gmodena/nix-flatpak";
     import-tree.url = "github:vic/import-tree";
-    family-tree.url = "github:Dinxthefirst/family-tree";
   };
 
   nixConfig = {
